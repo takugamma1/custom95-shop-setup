@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shop setup — Custom95</title>
-<meta name="description" content="A few questions so Custom95 can set up shipping, customer emails and the launch of your shop.">
+<meta name="description" content="A few questions so Custom95 can set up shipping, customer emails for your shop.">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="assets/brandmark-ocean.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,7 +54,7 @@
   .top__note { font-size: 13px; color: var(--ink-soft); margin: 0; text-align: right; }
 
   /* Hero */
-  .hero { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; align-items: end; padding: 64px 0 96px; }
+  .hero { padding: 64px 0 96px; }
   .hero h1 {
     font-family: var(--display); font-weight: 400; text-transform: uppercase;
     font-size: clamp(52px, 9vw, 96px); line-height: .9; letter-spacing: .01em;
@@ -162,7 +162,7 @@
   .foot__row p { margin: 0; }
 
   @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; gap: 40px; padding: 48px 0 64px; align-items: start; }
+    .hero { padding: 48px 0 64px; }
     .section, .submit { grid-template-columns: 1fr; gap: 24px; }
     .section { padding: 40px 0; }
   }
@@ -195,16 +195,8 @@
         <div>
           <p class="overline">Shop setup</p>
           <h1>Your shop,<br>your rules.</h1>
-          <p class="hero__lead">We're building your shop. Before it goes live we need a few decisions from you on shipping, customer emails and the launch. Answer what you can. If you're unsure about something, leave it open and we'll sort it out together.</p>
+          <p class="hero__lead">We're building your shop. Before it goes live we need a few decisions from you on shipping and customer emails. Answer what you can. If you're unsure about something, leave it open and we'll sort it out together.</p>
         </div>
-        <aside class="loud" aria-label="What happens next">
-          <h2>What happens next</h2>
-          <ol>
-            <li>You answer the questions below.</li>
-            <li>We set up shipping and customer email in your shop.</li>
-            <li>You get a preview link to check before launch.</li>
-          </ol>
-        </aside>
       </section>
 
       <form id="setup-form" novalidate>
@@ -345,32 +337,14 @@
         <!-- 04 -->
         <section class="section" aria-labelledby="s4">
           <div class="section__head">
-            <p class="overline">04 — Launch</p>
-            <h2 id="s4">When we go live</h2>
-            <p>So we can plan the last checks around your date.</p>
+            <p class="overline">04 — Anything else</p>
+            <h2 id="s4">Last thing</h2>
+            <p>Wishes, deadlines or details we haven't asked about.</p>
           </div>
           <div class="fields">
-            <fieldset class="field" data-required data-group="launch">
-              <legend class="label">When do you want the shop to launch?</legend>
-              <div class="opts opts--2">
-                <label class="opt">
-                  <input type="radio" name="launch" value="As soon as it's ready">
-                  <span class="opt__box"><span class="opt__title">As soon as it's ready</span></span>
-                </label>
-                <label class="opt">
-                  <input type="radio" name="launch" value="On a specific date" data-reveal="launch-wrap">
-                  <span class="opt__box"><span class="opt__title">On a specific date</span></span>
-                </label>
-              </div>
-              <div class="reveal" id="launch-wrap" hidden>
-                <label class="label" for="launch_date">Which date?</label>
-                <input type="text" id="launch_date" name="launch_date" placeholder="For example 15 January">
-              </div>
-              <p class="error">Pick when you want to launch.</p>
-            </fieldset>
             <div class="field">
               <label class="label" for="notes">Anything else we should know?<span class="opt-tag">Optional</span></label>
-              <textarea id="notes" name="notes" rows="3"></textarea>
+              <textarea id="notes" name="notes" rows="4"></textarea>
             </div>
           </div>
         </section>
@@ -486,12 +460,11 @@
       var out = {};
       ["name", "email", "business", "shipping_fee", "shipping_fee_other", "free_shipping",
        "free_shipping_threshold", "ship_to", "customer_emails", "customer_email_address",
-       "launch", "launch_date", "notes", "website"].forEach(function (key) {
+       "notes", "website"].forEach(function (key) {
         out[key] = (fd.get(key) || "").toString().trim();
       });
       if (out.shipping_fee !== "Other") out.shipping_fee_other = "";
       if (out.free_shipping !== "Yes") out.free_shipping_threshold = "";
-      if (out.launch !== "On a specific date") out.launch_date = "";
       out.page = location.origin + location.pathname;
       return out;
     }
